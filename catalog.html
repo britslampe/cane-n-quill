@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cane & Quill — Browse</title>
+  <style>
+    :root {
+      --ocean: #0d7377;
+      --ocean-dark: #095c5f;
+      --coral: #e85d4a;
+      --coral-light: #fde8e5;
+      --sand: #fdf6ec;
+      --palm: #2d9d78;
+      --palm-light: #e8f5f0;
+      --charcoal: #2d3436;
+      --grey: #6b7b7d;
+      --shell: #ffffff;
+      --border: #e8e0d4;
+      --shadow: 0 2px 12px rgba(13,115,119,0.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--sand);
+      padding: 1.5rem;
+      color: var(--charcoal);
+    }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .header h1 { font-size: 1.3rem; }
+    .header nav { display: flex; gap: 1rem; }
+    .header a {
+      color: var(--ocean);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .header a:hover { text-decoration: underline; }
+
+    .filters {
+      background: var(--shell);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .filter-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--grey);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .filter-group select {
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: var(--sand);
+      color: var(--charcoal);
+    }
+    .filter-group select:focus {
+      outline: none;
+      border-color: var(--ocean);
+      box-shadow: 0 0 0 3px rgba(13,115,119,0.1);
+    }
+    .search-box {
+      flex: 1;
+      min-width: 200px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: var(--sand);
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--ocean);
+      box-shadow: 0 0 0 3px rgba(13,115,119,0.1);
+    }
+
+    .results-meta {
+      font-size: 0.8rem;
+      color: var(--grey);
+      margin-bottom: 0.75rem;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .book-card {
+      background: var(--shell);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(13,115,119,0.12);
+    }
+    .book-card .cover {
+      width: 100%;
+      height: 180px;
+      background: var(--sand);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+    .book-card .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .book-card .info {
+      padding: 0.75rem;
+    }
+    .book-card .info h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .book-card .info p {
+      font-size: 0.75rem;
+      color: var(--grey);
+      margin-bottom: 0.4rem;
+    }
+    .book-card .tags {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+    .book-card .tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+    }
+    .tag-region { background: var(--palm-light); color: var(--palm); }
+    .tag-lang { background: var(--coral-light); color: var(--coral); }
+    .tag-free { background: var(--palm-light); color: var(--palm); }
+    .tag-drm { background: var(--coral-light); color: var(--coral); }
+
+    .download-btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.35rem 0.7rem;
+      background: var(--ocean);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .download-btn:hover { background: var(--ocean-dark); }
+    .download-btn.added {
+      background: var(--palm);
+      pointer-events: none;
+    }
+    .download-btn.locked {
+      background: var(--border);
+      color: var(--grey);
+      cursor: not-allowed;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--grey);
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      font-size: 0.7rem;
+      color: var(--grey);
+      margin-top: 2rem;
+      text-align: center;
+    }
+    footer a { color: var(--ocean); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h1>Cane & Quill</h1>
+      <nav>
+        <a href="user.html">My Library</a>
+        <a href="index.html">Sign out</a>
+      </nav>
+    </div>
+
+    <div class="filters">
+      <div class="filter-group">
+        <label>Region</label>
+        <select id="filter-region">
+          <option value="">All Caribbean</option>
+          <option value="jamaica">Jamaica</option>
+          <option value="trinidad">Trinidad &amp; Tobago</option>
+          <option value="haiti">Haiti</option>
+          <option value="cuba">Cuba</option>
+          <option value="dominican republic">Dominican Republic</option>
+          <option value="belize">Belize</option>
+          <option value="guyana">Guyana</option>
+          <option value="barbados">Barbados</option>
+          <option value="bahamas">Bahamas</option>
+          <option value="caribbean">All Other</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Language</label>
+        <select id="filter-language">
+          <option value="">All</option>
+          <option value="en">English</option>
+          <option value="fr">French</option>
+          <option value="es">Spanish</option>
+          <option value="ht">Haitian Creole</option>
+          <option value="nl">Dutch</option>
+          <option value="pap">Papiamento</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Type</label>
+        <select id="filter-type">
+          <option value="">All</option>
+          <option value="fiction">Fiction</option>
+          <option value="poetry">Poetry</option>
+          <option value="nonfiction">Non-fiction</option>
+        </select>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="search" placeholder="Search title or author…">
+      </div>
+    </div>
+
+    <p class="results-meta" id="results-count">Loading…</p>
+
+    <div class="book-grid" id="book-grid"></div>
+
+    <footer>
+      Public domain content sourced from <a href="https://www.gutenberg.org">Project Gutenberg</a>.
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase.js"></script>
+
+  <script>
+    (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) { window.location = 'index.html'; return; }
+
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('plan_tier')
+        .eq('id', user.id)
+        .single();
+      const isPaid = profile?.plan_tier === 'paid';
+
+      const grid = document.getElementById('book-grid');
+      const count = document.getElementById('results-count');
+
+      async function loadBooks() {
+        const region = document.getElementById('filter-region').value;
+        const language = document.getElementById('filter-language').value;
+        const type = document.getElementById('filter-type').value;
+        const search = document.getElementById('search').value.toLowerCase();
+
+        let query = supabase.from('books').select('*').order('added_at', { ascending: false });
+
+        if (region) query = query.eq('region', region);
+        if (language) query = query.eq('language', language);
+        if (type) query = query.eq('book_type', type);
+        if (search) query = query.or(`title.ilike.%${search}%,author.ilike.%${search}%`);
+
+        const { data: books } = await query;
+
+        if (!books || books.length === 0) {
+          count.textContent = 'No results';
+          grid.innerHTML = '<p class="empty-state">No books match your filters yet. More Caribbean content coming soon.</p>';
+          return;
+        }
+
+        count.textContent = `${books.length} book${books.length !== 1 ? 's' : ''}`;
+
+        grid.innerHTML = books.map(book => {
+          let btn;
+          if (book.is_drm_free) {
+            btn = `<a href="#" class="download-btn" data-book-id="${book.id}" data-free="true">Add to Library</a>`;
+          } else if (isPaid) {
+            btn = `<a href="#" class="download-btn" data-book-id="${book.id}" data-free="false">Add to Library</a>`;
+          } else {
+            btn = `<span class="download-btn locked">Upgrade to read</span>`;
+          }
+
+          return `
+            <div class="book-card" data-id="${book.id}">
+              <div class="cover">
+                ${book.cover_url ? `<img src="${book.cover_url}" alt="${book.title}">` : '📖'}
+              </div>
+              <div class="info">
+                <h3>${book.title}</h3>
+                <p>${book.author}</p>
+                <div class="tags">
+                  <span class="tag tag-region">${book.region}</span>
+                  <span class="tag tag-lang">${book.language}</span>
+                  <span class="tag ${book.is_drm_free ? 'tag-free' : 'tag-drm'}">
+                    ${book.is_drm_free ? 'Free' : 'LCP'}
+                  </span>
+                </div>
+                ${btn}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.download-btn[data-book-id]').forEach(btn => {
+          btn.addEventListener('click', async (e) => {
+            e.preventDefault();
+            const { error } = await supabase.from('licenses').upsert({
+              user_id: user.id,
+              book_id: btn.dataset.bookId,
+              expires_at: btn.dataset.free === 'true' ? null : new Date(Date.now() + 7 * 86400000).toISOString()
+            }, { onConflict: 'user_id,book_id' });
+
+            if (error) {
+              console.error('Failed to add:', error);
+              return;
+            }
+
+            btn.textContent = 'Added ✓';
+            btn.classList.add('added');
+          });
+        });
+      }
+
+      ['filter-region', 'filter-language', 'filter-type'].forEach(id => {
+        document.getElementById(id).addEventListener('change', loadBooks);
+      });
+      document.getElementById('search').addEventListener('input', loadBooks);
+
+      await loadBooks();
+    })();
+  </script>
+</body>
+</html>

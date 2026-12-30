@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cane & Quill — Library</title>
+  <style>
+    :root {
+      --ocean: #0d7377;
+      --ocean-dark: #095c5f;
+      --coral: #e85d4a;
+      --coral-light: #fde8e5;
+      --sand: #fdf6ec;
+      --palm: #2d9d78;
+      --palm-light: #e8f5f0;
+      --charcoal: #2d3436;
+      --grey: #6b7b7d;
+      --shell: #ffffff;
+      --border: #e8e0d4;
+      --shadow: 0 2px 12px rgba(13,115,119,0.06);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--sand);
+      padding: 1.5rem;
+      color: var(--charcoal);
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .header h1 { font-size: 1.3rem; }
+    .header nav { display: flex; gap: 1rem; }
+    .header a {
+      color: var(--ocean);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .header a:hover { text-decoration: underline; }
+
+    .user-card {
+      background: var(--shell);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-left: 4px solid var(--ocean);
+    }
+    .user-info h2 { font-size: 1.05rem; margin-bottom: 0.2rem; }
+    .user-info p { font-size: 0.8rem; color: var(--grey); }
+    .badges { display: flex; gap: 0.5rem; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+    }
+    .badge-paid { background: var(--coral-light); color: var(--coral); }
+    .badge-country { background: var(--palm-light); color: var(--palm); }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--grey);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .book-list {
+      background: var(--shell);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .book-item {
+      display: flex;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      gap: 1rem;
+    }
+    .book-item:last-child { border-bottom: none; }
+    .book-item:hover { background: var(--sand); }
+
+    .book-cover {
+      width: 40px;
+      height: 56px;
+      border-radius: 4px;
+      background: var(--sand);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .book-details { flex: 1; min-width: 0; }
+    .book-details h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .book-details p { font-size: 0.78rem; color: var(--grey); }
+
+    .license {
+      text-align: right;
+      flex-shrink: 0;
+      min-width: 120px;
+    }
+    .license .status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+    .status-active { color: var(--palm); }
+    .status-expiring { color: var(--coral); }
+    .status-expired { color: #c0392b; }
+    .status-permanent { color: var(--grey); }
+    .license .date { font-size: 0.7rem; color: var(--grey); }
+    .license .progress-bar {
+      width: 100px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      margin-top: 0.3rem;
+      margin-left: auto;
+      overflow: hidden;
+    }
+    .license .progress-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: var(--palm);
+    }
+    .license .progress-fill.warning { background: var(--coral); }
+    .license .progress-fill.critical { background: #c0392b; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      margin-left: 0.4rem;
+      vertical-align: middle;
+    }
+    .tag-drm { background: var(--coral-light); color: var(--coral); }
+    .tag-free { background: var(--palm-light); color: var(--palm); }
+
+    .download-btn {
+      display: inline-block;
+      padding: 0.35rem 0.7rem;
+      background: var(--ocean);
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .download-btn:hover { background: var(--ocean-dark); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="header">
+      <h1>Cane & Quill</h1>
+      <nav>
+        <a href="catalog.html">Browse</a>
+        <a href="index.html">Sign out</a>
+      </nav>
+    </div>
+
+    <div class="user-card" id="user-card" style="display:none">
+      <div class="user-info">
+        <h2 id="user-name"></h2>
+        <p id="user-email"></p>
+      </div>
+      <div class="badges">
+        <span class="badge badge-paid" id="badge-plan" style="display:none">Paid Plan</span>
+        <span class="badge badge-country" id="badge-country"></span>
+      </div>
+    </div>
+
+    <p class="section-title" id="drm-title" style="display:none">Subscription (DRM)</p>
+    <div class="book-list" id="drm-list" style="display:none"></div>
+
+    <p class="section-title" id="free-title" style="display:none">Free / DRM-Free (Permanent)</p>
+    <div class="book-list" id="free-list" style="display:none"></div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase.js"></script>
+
+  <script>
+    (async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        window.location = 'index.html';
+        return;
+      }
+
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('full_name, country, card_id, plan_tier')
+        .eq('id', user.id)
+        .single();
+
+      const isPaid = profile?.plan_tier === 'paid';
+
+      if (profile) {
+        document.getElementById('user-name').textContent = profile.full_name || 'Reader';
+        document.getElementById('user-email').textContent =
+          (isPaid && profile.card_id ? `Card: ${profile.card_id}  ·  ` : '') + user.email;
+        document.getElementById('badge-country').textContent = profile.country || '';
+        if (isPaid) {
+          document.getElementById('badge-plan').style.display = 'inline-block';
+        }
+        document.getElementById('user-card').style.display = 'flex';
+      }
+
+      const { data: licenses } = await supabase
+        .from('licenses')
+        .select('*, books(title, author, is_drm_free, r2_key)')
+        .eq('user_id', user.id)
+        .order('downloaded_at', { ascending: false });
+
+      if (licenses && licenses.length > 0) {
+        const drmBooks = licenses.filter(l => !l.books.is_drm_free);
+        const freeBooks = licenses.filter(l => l.books.is_drm_free);
+
+        if (isPaid && drmBooks.length > 0) {
+          document.getElementById('drm-title').style.display = 'block';
+          document.getElementById('drm-list').innerHTML = drmBooks.map(l => {
+            const daysLeft = l.expires_at ? Math.ceil((new Date(l.expires_at) - Date.now()) / 86400000) : 0;
+            const statusClass = daysLeft <= 0 ? 'status-expired' : daysLeft <= 2 ? 'status-expiring' : 'status-active';
+            const statusText = daysLeft <= 0 ? 'Expired' : `${daysLeft} day${daysLeft !== 1 ? 's' : ''} left`;
+            const pct = Math.max(0, Math.round((daysLeft / 7) * 100));
+            const fillClass = daysLeft <= 0 ? 'critical' : daysLeft <= 2 ? 'warning' : '';
+            return `
+              <div class="book-item">
+                <div class="book-cover">📖</div>
+                <div class="book-details">
+                  <h3>${l.books.title} <span class="tag tag-drm">LCP</span></h3>
+                  <p>${l.books.author}</p>
+                </div>
+                <div class="license">
+                  <div class="status ${statusClass}">${statusText}</div>
+                  <div class="date">${l.expires_at ? 'Expires ' + new Date(l.expires_at).toLocaleDateString() : ''}</div>
+                  <div class="progress-bar"><div class="progress-fill ${fillClass}" style="width:${pct}%"></div></div>
+                </div>
+                ${daysLeft > 0 ? `<a href="#" class="download-btn" data-r2-key="${l.books.r2_key}">Read ↓</a>` : ''}
+              </div>`;
+          }).join('');
+          document.getElementById('drm-list').style.display = 'block';
+        }
+
+        if (freeBooks.length > 0) {
+          document.getElementById('free-title').style.display = 'block';
+          document.getElementById('free-list').innerHTML = freeBooks.map(l => `
+            <div class="book-item">
+              <div class="book-cover">📕</div>
+              <div class="book-details">
+                <h3>${l.books.title} <span class="tag tag-free">Free</span></h3>
+                <p>${l.books.author}</p>
+              </div>
+              <div class="license">
+                <div class="status status-permanent">Permanent</div>
+                <div class="date">Downloaded ${new Date(l.downloaded_at).toLocaleDateString()}</div>
+              </div>
+              <a href="#" class="download-btn" data-r2-key="${l.books.r2_key}">Read ↓</a>
+            </div>`).join('');
+          document.getElementById('free-list').style.display = 'block';
+        }
+      }
+
+      // Download handlers
+      document.querySelectorAll('.download-btn[data-r2-key]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.open(`/${btn.dataset.r2Key}`, '_blank');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

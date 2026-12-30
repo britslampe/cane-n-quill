@@ -21,3 +21,6 @@ create policy "Users can insert own licenses"
 create policy "Users can delete own licenses"
   on public.licenses for delete
   using (auth.uid() = user_id);
+
+alter table public.licenses
+  add constraint unique_user_book unique (user_id, book_id);   

@@ -55,6 +55,7 @@ Supabase → Authentication → URL Configuration
 - [ ] switch to Github auto-deploy
 - [ ] geofencing
 - [ ] integrate with Backblaze B2
+- [ ] paid tier support - DRM content
 
 <!-- Images and Links -->
 [cloudflare-pages]: https://img.shields.io/badge/Cloudflare%20Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white

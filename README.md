@@ -57,6 +57,10 @@ Supabase → Authentication → URL Configuration
 - [ ] integrate with Backblaze B2
 - [ ] paid tier support - DRM content
 
+## Support
+
+[![Buy Me a Coffee][buy-me-a-coffee]][buy-me-a-coffee-url]
+
 <!-- Images and Links -->
 [cloudflare-pages]: https://img.shields.io/badge/Cloudflare%20Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white
 [cloudflare-pages-url]: https://pages.cloudflare.com
@@ -66,3 +70,5 @@ Supabase → Authentication → URL Configuration
 [brave-leo-url]: https://brave.com/leo
 [backblaze-b2]: https://img.shields.io/badge/Backblaze%20B2-E21E29?style=for-the-badge&logo=backblaze&logoColor=white
 [backblaze-b2-url]: https://www.backblaze.com/cloud-storage
+[buy-me-a-coffee]: https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black
+[buy-me-a-coffee-url]: https://buymeacoffee.com/britslampe

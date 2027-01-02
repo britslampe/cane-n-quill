@@ -24,3 +24,5 @@ create policy "Users can delete own licenses"
 
 alter table public.licenses
   add constraint unique_user_book unique (user_id, book_id);   
+
+GRANT UPDATE ON public.licenses TO authenticated;
